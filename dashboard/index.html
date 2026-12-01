@@ -13,7 +13,7 @@
 
 <body>
 
-    <!-- Dashboard Header -->
+    <!-- HEADER -->
 
     <header class="dashboard-header">
 
@@ -31,7 +31,8 @@
 
     <main class="dashboard-container">
 
-        <!-- Dashboard Filters -->
+
+        <!-- FILTER SECTION -->
 
         <section class="filter-section">
 
@@ -43,20 +44,26 @@
             <div class="filter-controls">
 
                 <div class="filter-group">
+
                     <label for="cityFilter">Select City</label>
 
                     <select id="cityFilter">
                         <option value="all">All Cities</option>
                     </select>
+
                 </div>
 
+
                 <div class="filter-group">
+
                     <label for="categoryFilter">Select Category</label>
 
                     <select id="categoryFilter">
                         <option value="all">All Categories</option>
                     </select>
+
                 </div>
+
 
                 <button id="resetFilters" type="button">
                     Reset Filters
@@ -67,34 +74,185 @@
         </section>
 
 
-        <!-- KPI Cards -->
+        <!-- KPI CARDS -->
 
         <section class="kpi-section">
 
+
+            <!-- REVENUE -->
+
             <div class="kpi-card">
-                <h3>Total Revenue</h3>
+
+                <div class="kpi-top">
+
+                    <h3>Total Revenue</h3>
+
+                    <div class="kpi-icon revenue-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2v20"/>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                    </div>
+
+                </div>
+
                 <p id="totalRevenue">LKR 168.99M</p>
+
+                <span class="kpi-description">Total sales revenue</span>
+
             </div>
 
+
+            <!-- ORDERS -->
+
             <div class="kpi-card">
-                <h3>Total Orders</h3>
+
+                <div class="kpi-top">
+
+                    <h3>Total Orders</h3>
+
+                    <div class="kpi-icon orders-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M8 6h13"/>
+                            <path d="M8 12h13"/>
+                            <path d="M8 18h13"/>
+                            <path d="M3 6h.01"/>
+                            <path d="M3 12h.01"/>
+                            <path d="M3 18h.01"/>
+                        </svg>
+                    </div>
+
+                </div>
+
                 <p id="totalOrders">3,000</p>
+
+                <span class="kpi-description">Total transactions</span>
+
             </div>
 
+
+            <!-- AVERAGE ORDER VALUE -->
+
             <div class="kpi-card">
-                <h3>Average Order Value</h3>
+
+                <div class="kpi-top">
+
+                    <h3>Average Order Value</h3>
+
+                    <div class="kpi-icon average-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 3v18h18"/>
+                            <path d="m19 9-5 5-4-4-5 5"/>
+                        </svg>
+                    </div>
+
+                </div>
+
                 <p id="averageOrder">LKR 56,330</p>
+
+                <span class="kpi-description">Revenue per order</span>
+
             </div>
 
+
+            <!-- QUANTITY -->
+
             <div class="kpi-card">
-                <h3>Total Quantity Sold</h3>
+
+                <div class="kpi-top">
+
+                    <h3>Total Quantity Sold</h3>
+
+                    <div class="kpi-icon quantity-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
+                            <path d="m3 12 9 5 9-5"/>
+                            <path d="m3 16 9 5 9-5"/>
+                        </svg>
+                    </div>
+
+                </div>
+
                 <p id="totalQuantity">—</p>
+
+                <span class="kpi-description">Units sold</span>
+
             </div>
 
         </section>
 
 
-        <!-- Dashboard Charts -->
+        <!-- EXECUTIVE SUMMARY -->
+
+        <section class="executive-summary">
+
+            <div class="summary-heading">
+
+                <div>
+                    <h2>Executive Summary</h2>
+                    <p>Business performance overview based on selected filters.</p>
+                </div>
+
+                <span class="summary-status">
+                    LIVE ANALYSIS
+                </span>
+
+            </div>
+
+
+            <div class="summary-content">
+
+                <div class="summary-item">
+
+                    <span>Current Selection</span>
+
+                    <strong id="summarySelection">
+                        All Cities · All Categories
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-item">
+
+                    <span>Revenue Performance</span>
+
+                    <strong id="summaryRevenue">
+                        LKR 168.99M
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-item">
+
+                    <span>Orders Analysed</span>
+
+                    <strong id="summaryOrders">
+                        3,000
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <p class="summary-message" id="summaryMessage">
+                Explore the sales dashboard to understand revenue,
+                customer orders and product performance.
+            </p>
+
+        </section>
+
+
+        <!-- CHARTS -->
 
         <section class="chart-grid">
 
@@ -103,15 +261,18 @@
                 <canvas id="monthlySalesChart"></canvas>
             </div>
 
+
             <div class="chart-card">
                 <h2>Sales by Category</h2>
                 <canvas id="categorySalesChart"></canvas>
             </div>
 
+
             <div class="chart-card">
                 <h2>Sales by City</h2>
                 <canvas id="citySalesChart"></canvas>
             </div>
+
 
             <div class="chart-card">
                 <h2>Top 10 Products</h2>
@@ -123,11 +284,11 @@
     </main>
 
 
-    <!-- Chart.js Library -->
+    <!-- CHART.JS -->
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    <!-- Dashboard JavaScript -->
+    <!-- DASHBOARD JAVASCRIPT -->
 
     <script src="dashboard.js"></script>
 
