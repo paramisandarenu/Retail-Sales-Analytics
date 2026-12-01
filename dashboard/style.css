@@ -622,3 +622,42 @@ body {
 
 }
 
+
+/* =========================================
+   EXPORT REPORT BUTTON
+========================================= */
+
+#exportCSV {
+    padding: 13px 22px;
+
+    background: linear-gradient(
+        135deg,
+        #159d91,
+        #087f78
+    );
+
+    color: white;
+    border: none;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#exportCSV:hover {
+    transform: translateY(-2px);
+
+    box-shadow: 0 7px 20px rgba(21, 157, 145, 0.3);
+}
+
+@media (max-width: 650px) {
+
+    #exportCSV {
+        width: 100%;
+    }
+
+}

@@ -60,6 +60,9 @@ fetch("dashboard_data.json")
 
         const salesRecords = data.records;
 
+        // Store the currently filtered records
+let currentFilteredRecords = salesRecords;
+
         if (!Array.isArray(salesRecords) || salesRecords.length === 0) {
             throw new Error("No sales records found in JSON data.");
         }
@@ -591,7 +594,7 @@ fetch("dashboard_data.json")
 
             });
 
-
+currentFilteredRecords = filteredRecords;
             // =====================================
             // CALCULATE KPI VALUES
             // =====================================
@@ -874,6 +877,80 @@ if (totalOrders === 0) {
 
         });
 
+
+// =========================================
+// 13. EXPORT FILTERED SALES REPORT
+// =========================================
+
+const exportCSV = document.getElementById("exportCSV");
+
+exportCSV.addEventListener("click", function() {
+
+    if (currentFilteredRecords.length === 0) {
+
+        alert("No sales records available to export.");
+
+        return;
+
+    }
+
+    // CSV column headings
+
+    const headers = Object.keys(currentFilteredRecords[0]);
+
+    // Convert records into CSV rows
+
+    const csvRows = currentFilteredRecords.map(record => {
+
+        return headers.map(header => {
+
+            const value = record[header] ?? "";
+
+            // Escape double quotes and protect CSV formatting
+
+            return '"' +
+                String(value).replace(/"/g, '""') +
+                '"';
+
+        }).join(",");
+
+    });
+
+    // Create complete CSV content
+
+    const csvContent = [
+        headers.join(","),
+        ...csvRows
+    ].join("\r\n");
+
+    // Add UTF-8 BOM for spreadsheet compatibility
+
+    const blob = new Blob(
+        ["\uFEFF" + csvContent],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    // Create temporary download link
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download = "Retail_Sales_Report.csv";
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
+
+    console.log("CSV report exported successfully.");
+
+});
 
         // =========================================
         // 13. INITIAL DASHBOARD DISPLAY
