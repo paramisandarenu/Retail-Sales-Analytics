@@ -1,5 +1,6 @@
 
-console.log("Retail Sales Dashboard JavaScript is connected.");
+console.log("Retail Sales Analytics Dashboard Connected.");
+
 
 fetch("dashboard_data.json")
 
@@ -15,34 +16,58 @@ fetch("dashboard_data.json")
 
     .then(data => {
 
-        // =====================================
-        // 1. GET HTML ELEMENTS
-        // =====================================
+        // =========================================
+        // 1. GLOBAL CHART STYLING
+        // =========================================
+
+        Chart.defaults.color = "#B8C5DC";
+        Chart.defaults.font.family = "Inter, sans-serif";
+        Chart.defaults.font.size = 11;
+
+        Chart.defaults.plugins.legend.labels.color = "#B8C5DC";
+
+        Chart.defaults.plugins.tooltip.backgroundColor = "#10192B";
+        Chart.defaults.plugins.tooltip.titleColor = "#FFFFFF";
+        Chart.defaults.plugins.tooltip.bodyColor = "#DCE5F5";
+        Chart.defaults.plugins.tooltip.borderColor = "#394967";
+        Chart.defaults.plugins.tooltip.borderWidth = 1;
+        Chart.defaults.plugins.tooltip.padding = 12;
+        Chart.defaults.plugins.tooltip.cornerRadius = 8;
+
+
+        // =========================================
+        // 2. HTML ELEMENTS
+        // =========================================
 
         const cityFilter = document.getElementById("cityFilter");
+
         const categoryFilter = document.getElementById("categoryFilter");
+
         const resetFilters = document.getElementById("resetFilters");
 
         const revenueElement = document.getElementById("totalRevenue");
+
         const ordersElement = document.getElementById("totalOrders");
+
         const averageElement = document.getElementById("averageOrder");
+
         const quantityElement = document.getElementById("totalQuantity");
 
 
-        // =====================================
-        // 2. GET ORIGINAL SALES RECORDS
-        // =====================================
+        // =========================================
+        // 3. GET SALES RECORDS
+        // =========================================
 
         const salesRecords = data.records;
 
         if (!Array.isArray(salesRecords) || salesRecords.length === 0) {
-            throw new Error("No detailed sales records found in JSON data.");
+            throw new Error("No sales records found in JSON data.");
         }
 
 
-        // =====================================
-        // 3. POPULATE FILTER DROPDOWNS
-        // =====================================
+        // =========================================
+        // 4. POPULATE FILTER DROPDOWNS
+        // =========================================
 
         const cities = [...new Set(
             salesRecords.map(record => record.City)
@@ -77,205 +102,476 @@ fetch("dashboard_data.json")
         });
 
 
-        // =====================================
-        // 4. CREATE CHARTS
-        // =====================================
+        // =========================================
+        // 5. COMMON CHART OPTIONS
+        // =========================================
+
+        const commonOptions = {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            interaction: {
+                mode: "index",
+                intersect: false
+            },
+
+            plugins: {
+
+                legend: {
+                    display: true,
+
+                    position: "top",
+
+                    labels: {
+                        color: "#B8C5DC",
+                        usePointStyle: true,
+                        pointStyle: "circle",
+                        padding: 18
+                    }
+                },
+
+                tooltip: {
+                    enabled: true
+                }
+            },
+
+            scales: {
+
+                x: {
+
+                    ticks: {
+                        color: "#9CAAC2"
+                    },
+
+                    grid: {
+                        color: "rgba(255,255,255,0.04)"
+                    }
+
+                },
+
+                y: {
+
+                    beginAtZero: true,
+
+                    ticks: {
+                        color: "#9CAAC2"
+                    },
+
+                    grid: {
+                        color: "rgba(255,255,255,0.07)"
+                    }
+
+                }
+
+            }
+
+        };
+
+
+        // =========================================
+        // 6. MONTHLY SALES TREND
+        // =========================================
 
         const monthlyChart = new Chart(
+
             document.getElementById("monthlySalesChart"),
+
             {
+
                 type: "line",
 
                 data: {
+
                     labels: [],
-                    datasets: [{
-                        label: "Monthly Sales (LKR)",
-                        data: [],
-                        borderWidth: 3,
-                        tension: 0.3,
-                        fill: false,
-                        pointRadius: 5,
-                        pointHoverRadius: 8,
-                        pointHitRadius: 15
-                    }]
+
+                    datasets: [
+
+                        {
+
+                            label: "Monthly Sales (LKR)",
+
+                            data: [],
+
+                            borderColor: "#36B9F2",
+
+                            backgroundColor: "rgba(54,185,242,0.15)",
+
+                            borderWidth: 3,
+
+                            tension: 0.4,
+
+                            fill: true,
+
+                            pointRadius: 4,
+
+                            pointHoverRadius: 7,
+
+                            pointBackgroundColor: "#36B9F2",
+
+                            pointBorderColor: "#FFFFFF",
+
+                            pointBorderWidth: 1,
+
+                            pointHitRadius: 15
+
+                        }
+
+                    ]
+
                 },
 
                 options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
 
-                    interaction: {
-                        mode: "index",
-                        intersect: false
-                    },
-
-                    plugins: {
-                        legend: {
-                            display: true
-                        }
-                    },
+                    ...commonOptions,
 
                     scales: {
+
+                        ...commonOptions.scales,
+
                         y: {
+
                             beginAtZero: true,
 
                             ticks: {
-                                callback: value =>
-                                    "LKR " + (value / 1000000).toFixed(1) + "M"
+
+                                color: "#9CAAC2",
+
+                                callback: function(value) {
+
+                                    return "LKR " +
+                                        (value / 1000000).toFixed(1) + "M";
+
+                                }
+
+                            },
+
+                            grid: {
+                                color: "rgba(255,255,255,0.07)"
                             }
+
                         }
+
                     }
+
                 }
+
             }
+
         );
 
+
+        // =========================================
+        // 7. SALES BY CATEGORY
+        // =========================================
 
         const categoryChart = new Chart(
+
             document.getElementById("categorySalesChart"),
+
             {
+
                 type: "bar",
 
                 data: {
+
                     labels: [],
-                    datasets: [{
-                        label: "Sales by Category (LKR)",
-                        data: [],
-                        borderWidth: 1
-                    }]
+
+                    datasets: [
+
+                        {
+
+                            label: "Sales by Category (LKR)",
+
+                            data: [],
+
+                            backgroundColor: [
+                                "#8B7CF6",
+                                "#36B9F2",
+                                "#36C99B",
+                                "#EC70B7",
+                                "#F4B860"
+                            ],
+
+                            borderRadius: 7,
+
+                            borderSkipped: false
+
+                        }
+
+                    ]
+
                 },
 
                 options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
+
+                    ...commonOptions,
 
                     plugins: {
-                        legend: {
-                            display: true
-                        },
+
+                        ...commonOptions.plugins,
 
                         tooltip: {
+
                             callbacks: {
-                                label: context =>
-                                    "LKR " + context.raw.toLocaleString("en-US")
+
+                                label: function(context) {
+
+                                    return "LKR " +
+                                        context.raw.toLocaleString("en-US", {
+                                            maximumFractionDigits: 2
+                                        });
+
+                                }
+
                             }
+
                         }
+
                     },
 
                     scales: {
+
+                        ...commonOptions.scales,
+
                         y: {
+
                             beginAtZero: true,
 
                             ticks: {
-                                callback: value =>
-                                    "LKR " + (value / 1000000).toFixed(1) + "M"
+
+                                color: "#9CAAC2",
+
+                                callback: function(value) {
+
+                                    return "LKR " +
+                                        (value / 1000000).toFixed(1) + "M";
+
+                                }
+
+                            },
+
+                            grid: {
+                                color: "rgba(255,255,255,0.07)"
                             }
+
                         }
+
                     }
+
                 }
+
             }
+
         );
 
+
+        // =========================================
+        // 8. SALES BY CITY
+        // =========================================
 
         const cityChart = new Chart(
+
             document.getElementById("citySalesChart"),
+
             {
+
                 type: "bar",
 
                 data: {
+
                     labels: [],
-                    datasets: [{
-                        label: "Sales by City (LKR)",
-                        data: [],
-                        borderWidth: 1
-                    }]
+
+                    datasets: [
+
+                        {
+
+                            label: "Sales by City (LKR)",
+
+                            data: [],
+
+                            backgroundColor: "rgba(54,201,155,0.75)",
+
+                            hoverBackgroundColor: "#36C99B",
+
+                            borderRadius: 6,
+
+                            borderSkipped: false
+
+                        }
+
+                    ]
+
                 },
 
                 options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
+
+                    ...commonOptions,
 
                     plugins: {
-                        legend: {
-                            display: true
-                        },
+
+                        ...commonOptions.plugins,
 
                         tooltip: {
+
                             callbacks: {
-                                label: context =>
-                                    "LKR " + context.raw.toLocaleString("en-US")
+
+                                label: function(context) {
+
+                                    return "LKR " +
+                                        context.raw.toLocaleString("en-US", {
+                                            maximumFractionDigits: 2
+                                        });
+
+                                }
+
                             }
+
                         }
+
                     },
 
                     scales: {
+
+                        ...commonOptions.scales,
+
                         y: {
+
                             beginAtZero: true,
 
                             ticks: {
-                                callback: value =>
-                                    "LKR " + (value / 1000000).toFixed(1) + "M"
+
+                                color: "#9CAAC2",
+
+                                callback: function(value) {
+
+                                    return "LKR " +
+                                        (value / 1000000).toFixed(1) + "M";
+
+                                }
+
+                            },
+
+                            grid: {
+                                color: "rgba(255,255,255,0.07)"
                             }
+
                         }
+
                     }
+
                 }
+
             }
+
         );
 
+
+        // =========================================
+        // 9. TOP 10 PRODUCTS
+        // =========================================
 
         const productChart = new Chart(
+
             document.getElementById("topProductsChart"),
+
             {
+
                 type: "bar",
 
                 data: {
+
                     labels: [],
-                    datasets: [{
-                        label: "Quantity Sold",
-                        data: [],
-                        borderWidth: 1
-                    }]
+
+                    datasets: [
+
+                        {
+
+                            label: "Quantity Sold",
+
+                            data: [],
+
+                            backgroundColor: "rgba(236,112,183,0.78)",
+
+                            hoverBackgroundColor: "#EC70B7",
+
+                            borderRadius: 6,
+
+                            borderSkipped: false
+
+                        }
+
+                    ]
+
                 },
 
                 options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
+
+                    ...commonOptions,
 
                     plugins: {
-                        legend: {
-                            display: true
-                        },
+
+                        ...commonOptions.plugins,
 
                         tooltip: {
+
                             callbacks: {
-                                label: context =>
-                                    "Quantity: " + context.raw.toLocaleString()
+
+                                label: function(context) {
+
+                                    return "Quantity: " +
+                                        context.raw.toLocaleString();
+
+                                }
+
                             }
+
                         }
+
                     },
 
                     scales: {
+
+                        ...commonOptions.scales,
+
                         y: {
+
                             beginAtZero: true,
 
                             ticks: {
+
+                                color: "#9CAAC2",
+
                                 stepSize: 50
+
+                            },
+
+                            grid: {
+                                color: "rgba(255,255,255,0.07)"
                             }
+
                         }
+
                     }
+
                 }
+
             }
+
         );
 
 
-        // =====================================
-        // 5. UPDATE DASHBOARD
-        // =====================================
+        // =========================================
+        // 10. UPDATE DASHBOARD FUNCTION
+        // =========================================
 
         function updateDashboard() {
 
-            // Get selected filter values
+            // Selected filter values
 
             const selectedCity = cityFilter.value;
+
             const selectedCategory = categoryFilter.value;
 
 
@@ -296,24 +592,36 @@ fetch("dashboard_data.json")
             });
 
 
-            // =================================
+            // =====================================
             // CALCULATE KPI VALUES
-            // =================================
+            // =====================================
 
             const totalRevenue = filteredRecords.reduce(
-                (total, record) => total + Number(record.TotalSales),
+
+                (total, record) =>
+                    total + Number(record.TotalSales),
+
                 0
+
             );
+
 
             const totalOrders = filteredRecords.length;
 
+
             const totalQuantity = filteredRecords.reduce(
-                (total, record) => total + Number(record.Quantity),
+
+                (total, record) =>
+                    total + Number(record.Quantity),
+
                 0
+
             );
 
-            const averageOrderValue =
-                totalOrders > 0 ? totalRevenue / totalOrders : 0;
+
+            const averageOrderValue = totalOrders > 0
+                ? totalRevenue / totalOrders
+                : 0;
 
 
             // Display KPI values
@@ -321,22 +629,27 @@ fetch("dashboard_data.json")
             revenueElement.textContent =
                 "LKR " + (totalRevenue / 1000000).toFixed(2) + "M";
 
+
             ordersElement.textContent =
                 totalOrders.toLocaleString();
+
 
             averageElement.textContent =
                 "LKR " + averageOrderValue.toLocaleString(
                     "en-US",
-                    { maximumFractionDigits: 0 }
+                    {
+                        maximumFractionDigits: 0
+                    }
                 );
+
 
             quantityElement.textContent =
                 totalQuantity.toLocaleString();
 
 
-            // =================================
-            // MONTHLY SALES TREND
-            // =================================
+            // =====================================
+            // MONTHLY SALES DATA
+            // =====================================
 
             const monthlySales = {};
 
@@ -345,9 +658,11 @@ fetch("dashboard_data.json")
                 const month = record.OrderDate.substring(0, 7);
 
                 monthlySales[month] =
-                    (monthlySales[month] || 0) + Number(record.TotalSales);
+                    (monthlySales[month] || 0) +
+                    Number(record.TotalSales);
 
             });
+
 
             const monthlyLabels = Object.keys(monthlySales).sort();
 
@@ -355,15 +670,17 @@ fetch("dashboard_data.json")
                 month => monthlySales[month]
             );
 
+
             monthlyChart.data.labels = monthlyLabels;
+
             monthlyChart.data.datasets[0].data = monthlyValues;
 
             monthlyChart.update();
 
 
-            // =================================
-            // SALES BY CATEGORY
-            // =================================
+            // =====================================
+            // CATEGORY SALES DATA
+            // =====================================
 
             const categorySales = {};
 
@@ -372,25 +689,30 @@ fetch("dashboard_data.json")
                 const category = record.Category;
 
                 categorySales[category] =
-                    (categorySales[category] || 0) + Number(record.TotalSales);
+                    (categorySales[category] || 0) +
+                    Number(record.TotalSales);
 
             });
 
-            const categoryLabels = Object.keys(categorySales);
 
-            const categoryValues = categoryLabels.map(
-                category => categorySales[category]
+            const categoryEntries = Object.entries(categorySales)
+                .sort((a, b) => b[1] - a[1]);
+
+
+            categoryChart.data.labels = categoryEntries.map(
+                item => item[0]
             );
 
-            categoryChart.data.labels = categoryLabels;
-            categoryChart.data.datasets[0].data = categoryValues;
+            categoryChart.data.datasets[0].data = categoryEntries.map(
+                item => item[1]
+            );
 
             categoryChart.update();
 
 
-            // =================================
-            // SALES BY CITY
-            // =================================
+            // =====================================
+            // CITY SALES DATA
+            // =====================================
 
             const citySales = {};
 
@@ -399,25 +721,30 @@ fetch("dashboard_data.json")
                 const city = record.City;
 
                 citySales[city] =
-                    (citySales[city] || 0) + Number(record.TotalSales);
+                    (citySales[city] || 0) +
+                    Number(record.TotalSales);
 
             });
 
-            const cityLabels = Object.keys(citySales);
 
-            const cityValues = cityLabels.map(
-                city => citySales[city]
+            const cityEntries = Object.entries(citySales)
+                .sort((a, b) => b[1] - a[1]);
+
+
+            cityChart.data.labels = cityEntries.map(
+                item => item[0]
             );
 
-            cityChart.data.labels = cityLabels;
-            cityChart.data.datasets[0].data = cityValues;
+            cityChart.data.datasets[0].data = cityEntries.map(
+                item => item[1]
+            );
 
             cityChart.update();
 
 
-            // =================================
-            // TOP 10 PRODUCTS
-            // =================================
+            // =====================================
+            // TOP 10 PRODUCTS DATA
+            // =====================================
 
             const productSales = {};
 
@@ -426,51 +753,69 @@ fetch("dashboard_data.json")
                 const product = record.ProductName;
 
                 productSales[product] =
-                    (productSales[product] || 0) + Number(record.Quantity);
+                    (productSales[product] || 0) +
+                    Number(record.Quantity);
 
             });
 
+
             const topProducts = Object.entries(productSales)
+
                 .sort((a, b) => b[1] - a[1])
+
                 .slice(0, 10);
 
+
             productChart.data.labels = topProducts.map(
-                product => product[0]
+                item => item[0]
             );
 
+
             productChart.data.datasets[0].data = topProducts.map(
-                product => product[1]
+                item => item[1]
             );
+
 
             productChart.update();
 
 
-            // Console information
+            // =====================================
+            // CONSOLE INFORMATION
+            // =====================================
 
             console.log(
-                "Dashboard updated. Filtered records:",
+                "Dashboard updated successfully.",
+                "Filtered records:",
                 filteredRecords.length
             );
 
         }
 
 
-        // =====================================
-        // 6. FILTER EVENT LISTENERS
-        // =====================================
+        // =========================================
+        // 11. FILTER EVENT LISTENERS
+        // =========================================
 
-        cityFilter.addEventListener("change", updateDashboard);
+        cityFilter.addEventListener(
+            "change",
+            updateDashboard
+        );
 
-        categoryFilter.addEventListener("change", updateDashboard);
+
+        categoryFilter.addEventListener(
+            "change",
+            updateDashboard
+        );
 
 
-        // =====================================
-        // 7. RESET FILTERS
-        // =====================================
+        // =========================================
+        // 12. RESET FILTERS
+        // =========================================
 
         resetFilters.addEventListener("click", function() {
 
             cityFilter.value = "all";
+
             categoryFilter.value = "all";
 
             updateDashboard();
@@ -478,23 +823,29 @@ fetch("dashboard_data.json")
         });
 
 
-        // =====================================
-        // 8. INITIAL DASHBOARD DISPLAY
-        // =====================================
+        // =========================================
+        // 13. INITIAL DASHBOARD DISPLAY
+        // =========================================
 
         updateDashboard();
 
-        console.log("Interactive dashboard loaded successfully.");
+
+        console.log("All dashboard charts loaded successfully.");
+
+        console.log("Interactive filters are working.");
 
     })
 
 
-    // =====================================
-    // ERROR HANDLING
-    // =====================================
+    // =========================================
+    // 14. ERROR HANDLING
+    // =========================================
 
     .catch(error => {
 
-        console.error("Dashboard loading error:", error);
+        console.error(
+            "Dashboard loading error:",
+            error
+        );
 
     });
