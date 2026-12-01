@@ -1,3 +1,4 @@
+
 import pandas as pd
 import json
 from pathlib import Path
@@ -94,6 +95,24 @@ top_products = {
 
 
 # --------------------------------------------------
+# DETAILED SALES RECORDS
+# --------------------------------------------------
+
+# Create a copy of the cleaned dataset
+records_df = df.copy()
+
+# Convert dates into readable strings
+records_df["OrderDate"] = (
+    records_df["OrderDate"].dt.strftime("%Y-%m-%d")
+)
+
+# Convert all sales records into JSON-compatible data
+sales_records = json.loads(
+    records_df.to_json(orient="records")
+)
+
+
+# --------------------------------------------------
 # CREATE DASHBOARD DATA
 # --------------------------------------------------
 
@@ -112,7 +131,9 @@ dashboard_data = {
 
     "citySales": city_sales,
 
-    "topProducts": top_products
+    "topProducts": top_products,
+
+    "records": sales_records
 }
 
 
@@ -135,5 +156,7 @@ print(f"Total Revenue: LKR {total_revenue:,.2f}")
 print(f"Total Orders: {total_orders:,}")
 print(f"Average Order Value: LKR {average_order_value:,.2f}")
 print(f"Total Quantity: {total_quantity:,}")
+
+print(f"\nDetailed Records Exported: {len(sales_records):,}")
 
 print("=" * 50)

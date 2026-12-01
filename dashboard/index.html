@@ -1,13 +1,19 @@
-<!DOCTYPE html>
-<html lang="ën">
-    <head>
-        <meta charset="ÜTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Retail Sales Analytics Dashboard</title>
-        <link rel = "stylesheet" href = "style.css">
-    </head>
 
-    <body>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Retail Sales Analytics Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Dashboard Header -->
 
     <header class="dashboard-header">
 
@@ -24,6 +30,42 @@
 
 
     <main class="dashboard-container">
+
+        <!-- Dashboard Filters -->
+
+        <section class="filter-section">
+
+            <div class="filter-heading">
+                <h2>Dashboard Filters</h2>
+                <p>Filter sales performance by city and category.</p>
+            </div>
+
+            <div class="filter-controls">
+
+                <div class="filter-group">
+                    <label for="cityFilter">Select City</label>
+
+                    <select id="cityFilter">
+                        <option value="all">All Cities</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="categoryFilter">Select Category</label>
+
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                    </select>
+                </div>
+
+                <button id="resetFilters" type="button">
+                    Reset Filters
+                </button>
+
+            </div>
+
+        </section>
+
 
         <!-- KPI Cards -->
 
@@ -52,41 +94,43 @@
         </section>
 
 
-        <!-- Charts -->
+        <!-- Dashboard Charts -->
 
         <section class="chart-grid">
 
             <div class="chart-card">
                 <h2>Monthly Sales Trend</h2>
-
                 <canvas id="monthlySalesChart"></canvas>
             </div>
 
-
             <div class="chart-card">
                 <h2>Sales by Category</h2>
-
                 <canvas id="categorySalesChart"></canvas>
             </div>
 
-
             <div class="chart-card">
                 <h2>Sales by City</h2>
-
                 <canvas id="citySalesChart"></canvas>
             </div>
 
-
             <div class="chart-card">
                 <h2>Top 10 Products</h2>
-
                 <canvas id="topProductsChart"></canvas>
             </div>
 
         </section>
 
     </main>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="dashboard.js"></script>
+
+
+    <!-- Chart.js Library -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Dashboard JavaScript -->
+
+    <script src="dashboard.js"></script>
+
 </body>
+
 </html>
