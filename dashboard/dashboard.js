@@ -1,3 +1,4 @@
+
 console.log("Retail Sales Dashboard JavaScript is connected.");
 
 fetch("dashboard_data.json")
@@ -54,17 +55,11 @@ fetch("dashboard_data.json")
                     {
                         label: "Monthly Sales (LKR)",
                         data: monthlyValues,
-
                         borderWidth: 3,
-
                         tension: 0.3,
-
                         fill: false,
-
                         pointRadius: 5,
-
                         pointHoverRadius: 8,
-
                         pointHitRadius: 15
                     }
                 ]
@@ -73,7 +68,6 @@ fetch("dashboard_data.json")
             options: {
 
                 responsive: true,
-
                 maintainAspectRatio: false,
 
                 interaction: {
@@ -129,7 +123,6 @@ fetch("dashboard_data.json")
                     {
                         label: "Sales by Category (LKR)",
                         data: categoryValues,
-
                         borderWidth: 1
                     }
                 ]
@@ -138,7 +131,6 @@ fetch("dashboard_data.json")
             options: {
 
                 responsive: true,
-
                 maintainAspectRatio: false,
 
                 interaction: {
@@ -211,7 +203,6 @@ fetch("dashboard_data.json")
                     {
                         label: "Sales by City (LKR)",
                         data: cityValues,
-
                         borderWidth: 1
                     }
                 ]
@@ -220,7 +211,6 @@ fetch("dashboard_data.json")
             options: {
 
                 responsive: true,
-
                 maintainAspectRatio: false,
 
                 interaction: {
@@ -293,7 +283,6 @@ fetch("dashboard_data.json")
                     {
                         label: "Quantity Sold",
                         data: productValues,
-
                         borderWidth: 1
                     }
                 ]
@@ -302,7 +291,6 @@ fetch("dashboard_data.json")
             options: {
 
                 responsive: true,
-
                 maintainAspectRatio: false,
 
                 interaction: {
@@ -344,72 +332,7 @@ fetch("dashboard_data.json")
             }
         });
 
-// ======================================
-// SALES BY CATEGORY CHART
-// ======================================
 
-const categoryLabels = Object.keys(data.categorySales);
-
-const categoryValues = Object.values(data.categorySales);
-
-new Chart(document.getElementById("categorySalesChart"), {
-
-    type: "doughnut",
-
-    data: {
-
-        labels: categoryLabels,
-
-        datasets: [
-            {
-                label: "Sales by Category",
-
-                data: categoryValues,
-
-                borderWidth: 2,
-
-                hoverOffset: 12
-            }
-        ]
-
-    },
-
-    options: {
-
-        responsive: true,
-
-        maintainAspectRatio: false,
-
-        plugins: {
-
-            legend: {
-                position: "bottom"
-            },
-
-            tooltip: {
-
-                callbacks: {
-
-                    label: function(context) {
-
-                        let value = context.raw;
-
-                        return context.label + ": LKR " +
-                            value.toLocaleString("en-US", {
-                                maximumFractionDigits: 0
-                            });
-
-                    }
-
-                }
-
-            }
-
-        }
-
-    }
-
-});
         console.log("All dashboard charts loaded successfully.");
 
     })
