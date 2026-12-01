@@ -647,6 +647,58 @@ fetch("dashboard_data.json")
                 totalQuantity.toLocaleString();
 
 
+
+// =====================================
+// UPDATE EXECUTIVE SUMMARY
+// =====================================
+
+const summarySelection =
+    document.getElementById("summarySelection");
+
+const summaryRevenue =
+    document.getElementById("summaryRevenue");
+
+const summaryOrders =
+    document.getElementById("summaryOrders");
+
+const summaryMessage =
+    document.getElementById("summaryMessage");
+
+
+summarySelection.textContent =
+    (selectedCity === "all" ? "All Cities" : selectedCity) +
+    " · " +
+    (selectedCategory === "all" ? "All Categories" : selectedCategory);
+
+
+summaryRevenue.textContent =
+    "LKR " + (totalRevenue / 1000000).toFixed(2) + "M";
+
+
+summaryOrders.textContent =
+    totalOrders.toLocaleString();
+
+
+if (totalOrders === 0) {
+
+    summaryMessage.textContent =
+        "No sales transactions match the selected filters. Try another selection.";
+
+} else {
+
+    summaryMessage.textContent =
+        "The selected dataset contains " +
+        totalOrders.toLocaleString() +
+        " orders, generating LKR " +
+        totalRevenue.toLocaleString("en-US", {
+            maximumFractionDigits: 2
+        }) +
+        " in revenue, with " +
+        totalQuantity.toLocaleString() +
+        " units sold.";
+
+}
+
             // =====================================
             // MONTHLY SALES DATA
             // =====================================
