@@ -344,7 +344,72 @@ fetch("dashboard_data.json")
             }
         });
 
+// ======================================
+// SALES BY CATEGORY CHART
+// ======================================
 
+const categoryLabels = Object.keys(data.categorySales);
+
+const categoryValues = Object.values(data.categorySales);
+
+new Chart(document.getElementById("categorySalesChart"), {
+
+    type: "doughnut",
+
+    data: {
+
+        labels: categoryLabels,
+
+        datasets: [
+            {
+                label: "Sales by Category",
+
+                data: categoryValues,
+
+                borderWidth: 2,
+
+                hoverOffset: 12
+            }
+        ]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        plugins: {
+
+            legend: {
+                position: "bottom"
+            },
+
+            tooltip: {
+
+                callbacks: {
+
+                    label: function(context) {
+
+                        let value = context.raw;
+
+                        return context.label + ": LKR " +
+                            value.toLocaleString("en-US", {
+                                maximumFractionDigits: 0
+                            });
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
+});
         console.log("All dashboard charts loaded successfully.");
 
     })
