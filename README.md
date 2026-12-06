@@ -144,9 +144,9 @@ Users can select different values to explore sales performance across different 
 
 ![Retail Sales Analytics Power BI Dashboard](screenshots/powerbi_dashboard.png)
 
-**Power BI Report:** `powerbi/Retail_Sales_Analytics.pbix`
+**Power BI Report:** [Open Power BI Report](powerbi/Retail_Sales_Analytics.pbix)
 
-**PDF Report:** `powerbi/Retail_Sales_Analytics.pdf`
+**PDF Report:** [View PDF Report](powerbi/Retail_Sales_Analytics.pdf)
 
 The PBIX file contains the interactive Power BI report and can be opened using Power BI Desktop. The PDF provides a static version of the dashboard for convenient viewing and sharing.
 
