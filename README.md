@@ -28,17 +28,31 @@ This project was developed as an individual portfolio project to demonstrate pra
 - Develop interactive dashboards for business performance monitoring.
 - Present meaningful business insights through visual reports.
 
-## Technologies and Tools
+## Technologies Used
 
-| Area | Technologies |
-|---|---|
-| Programming | Python |
-| Data Analysis | Pandas |
-| Database and Querying | SQL, SQLite |
-| Data Visualisation | Power BI, Chart.js |
-| Dashboard Development | HTML, CSS, JavaScript |
-| Development Environment | Visual Studio Code, Jupyter Notebook |
-| Version Control | Git and GitHub |
+### Programming & Data Analysis
+- Python
+- Pandas
+- Matplotlib
+
+### Database & Querying
+- SQLite
+- SQL
+
+### Web Technologies
+- HTML
+- CSS
+- JavaScript
+- Chart.js
+
+### Business Intelligence & Visualisation
+- Microsoft Power BI
+
+### Development Environment & Tools
+- Visual Studio Code
+- Jupyter Notebook
+- Power BI Desktop
+- Git & GitHub
 
 ## Dataset Information
 
